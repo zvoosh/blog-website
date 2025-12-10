@@ -111,12 +111,90 @@ function CachedUsers() {
     ],
   },
   {
-    id: "when-how-react-context",
-    title: "When and how to use React context",
+    id: "beginner-guide-react-context",
+    title: "A Beginner’s Guide to React Context",
     date: "2025-12-10",
     imageUrl: "/images/React.webp",
     author: "Dusan",
     summary: "Tips on how and when to use React Context",
-    sections: [],
+    sections: [
+      {
+        title: "Why React Context Exists",
+        description:
+          "In React, the most basic way to share data is through props. But as your app grows, passing props down multiple levels quickly becomes messy — a problem known as prop drilling. React Context, introduced in React v16.3, solves this by allowing you to make data globally available to any component, no matter how deeply nested.",
+      },
+      {
+        title: "How to Set It Up",
+        code: `// theme.context.tsx
+import React, { createContext, useContext, useState, ReactNode } from "react";
+
+type Theme = "light" | "dark";
+
+interface ThemeContextValue {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setTheme] = useState<Theme>("light");
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+export const useTheme = () => {
+  const context = useContext(ThemeContext);
+  if (!context) {
+    throw new Error("useTheme must be used within ThemeProvider");
+  }
+  return context;
+};`,
+      },
+      {
+        title: "Provide Context",
+        description:
+          "Wrap your app (or the part that needs access) with ThemeProvider.",
+        code: `// main.tsx or App.tsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { ThemeProvider } from "./theme.context";
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <ThemeProvider>
+    <App />
+  </ThemeProvider>
+);`,
+      },
+      {
+        title: "Consume Context",
+        description:
+          "Now any component inside ThemeProvider can use useTheme().",
+        code: `// ThemeToggleButton.tsx
+import { useTheme } from "./theme.context";
+
+export const ThemeToggleButton = () => {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <button
+      onClick={toggleTheme}
+      className="px-4 py-2 rounded-md border mt-4"
+    >
+      Current theme: {theme} (click to toggle)
+    </button>
+  );
+};`,
+      },
+    ],
   },
 ];

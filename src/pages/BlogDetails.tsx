@@ -38,7 +38,7 @@ const BlogDetail: React.FC = () => {
   }
 
   return (
-    <main className="px-4 sm:px-6 lg:px-8 py-6 flex justify-center w-full min-h-screen bg-gray-50">
+    <main className="px-6 lg:px-8 py-6 flex justify-center w-full min-h-screen">
       <div className="w-full max-w-4xl flex flex-col items-center">
         {/* Header */}
         <header className="mb-10 text-center">
