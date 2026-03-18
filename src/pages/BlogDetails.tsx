@@ -5,16 +5,23 @@ import { CodeBlock } from "../components/CodeBlock";
 // Reusable article block
 const ArticleBlock: React.FC<{
   title: string;
-  description?: string;
+  description?: string[];
   code?: string;
 }> = ({ title, description, code }) => (
   <article className="mb-12 text-base sm:text-lg lg:text-xl">
     <h2 className="font-semibold text-lg sm:text-xl lg:text-2xl text-center mb-6 sm:mb-10">
       {title}
     </h2>
-    {description && (
-      <p className="mt-3 leading-relaxed text-gray-700">{description}</p>
-    )}
+    <div className="space-y-5">
+      {description &&
+        description.map((i: string) => (
+          <p
+            className="mt-3 leading-relaxed text-gray-300"
+            style={{ whiteSpace: "pre-line" }}
+            dangerouslySetInnerHTML={{ __html: i }}
+          />
+        ))}
+    </div>
     {code && (
       <div className="my-10">
         <CodeBlock code={code} language="tsx" />
@@ -38,7 +45,7 @@ const BlogDetail: React.FC = () => {
   }
 
   return (
-    <main className="px-6 lg:px-8 py-6 flex justify-center w-full min-h-screen">
+    <main className="px-6 lg:px-8 py-6 pt-35 flex justify-center w-full min-h-screen">
       <div className="w-full max-w-4xl flex flex-col items-center">
         {/* Header */}
         <header className="mb-10 text-center">
@@ -52,7 +59,7 @@ const BlogDetail: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">
             {blog.title}
           </h1>
-          <p className="text-gray-600 text-sm sm:text-base">
+          <p className="text-gray-400 text-sm sm:text-base mt-1">
             {blog.date} • {blog.author}
           </p>
         </header>
@@ -85,7 +92,7 @@ const BlogDetail: React.FC = () => {
         <footer className="mt-8">
           <Link
             to="/"
-            className="text-blue-600 hover:underline block text-center"
+            className="text-blue-300 hover:underline block text-center"
           >
             ← Back to Home
           </Link>

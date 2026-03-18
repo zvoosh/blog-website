@@ -3,13 +3,13 @@ import { Highlight } from "prism-react-renderer";
 import type { PrismTheme } from "prism-react-renderer";
 
 const myTheme: PrismTheme = {
-  plain: { color: "#000", backgroundColor: "#f5f5f5" },
+  plain: { color: "#ffff", backgroundColor: "#3a3b3d9e", },
   styles: [
-    { types: ["comment"], style: { color: "#6a737d", fontStyle: "italic" } },
-    { types: ["string"], style: { color: "#032f62" } },
-    { types: ["keyword"], style: { color: "#d73a49", fontWeight: "bold" } },
-    { types: ["function"], style: { color: "#6f42c1" } },
-    { types: ["number"], style: { color: "#005cc5" } },
+    { types: ["comment"], style: { color: "#7f9f7f", fontStyle: "italic" } }, // muted green
+    { types: ["string"], style: { color: "#ffb86c" } }, // warm orange
+    { types: ["keyword"], style: { color: "#ff79c6", fontWeight: "bold" } }, // magenta/pink
+    { types: ["function"], style: { color: "#50fa7b" } }, // bright green
+    { types: ["number"], style: { color: "#8be9fd" } }, // cyan
   ],
 };
 
