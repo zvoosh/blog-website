@@ -47,6 +47,12 @@ const BlogDetail: React.FC = () => {
   return (
     <main className="px-6 lg:px-8 py-6 pt-35 flex justify-center w-full min-h-screen">
       <div className="w-full max-w-4xl flex flex-col items-center">
+        <Link
+          to="/"
+          className="text-blue-300 hover:underline block text-center mb-5"
+        >
+          ← Back to Home
+        </Link>
         {/* Header */}
         <header className="mb-10 text-center">
           {blog.imageUrl && (

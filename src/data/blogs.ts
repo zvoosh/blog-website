@@ -23,7 +23,7 @@ export const blogs: Blog[] = [
     date: "2026-03-18",
     author: "Dušan Ilić",
     imageUrl: "/images/press-office-2026.png",
-    summary: "My exprience on this project",
+    summary: "JSON Object Pattern Project",
     sections: [
       {
         title: "A Quick summary",
